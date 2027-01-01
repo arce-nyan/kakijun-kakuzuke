@@ -102,7 +102,7 @@ h1{font-size:clamp(44px,14.6vw,80px);line-height:1.1}
 <div class="in desk"><div class="bet"><div class="slot" id="stake"></div><p id="paper"></p></div><button class="main" id="next"></button></div></section>
 <section id="end" hidden><div class="top"><div class="in"><h1 class="vh" id="score"></h1><img id="img" alt="">
 <a class="main" id="post" target="_blank" rel="noopener" href="https://x.com/intent/tweet">Xに投稿する</a><p id="hint"></p>
-<button class="sub" id="give" hidden>名刺の画像を共有する</button>
+<button class="sub" id="save" hidden>名刺の画像を保存する</button>
 <button class="sub" id="again">もう一度遊ぶ</button></div></div><ul class="in" id="list"></ul></section>
 <details id="about"><summary>正解の決め方と出典</summary><p>正解は、文部省<a href="https://ndlsearch.ndl.go.jp/books/R100000002-I000000984674" target="_blank" rel="noopener">『筆順指導の手びき』</a>（1958年）が示す書き順。教科書の書き順のもとになっている。手びき自身は、ほかの書き順を誤りとはしていない（26ページ）。</p><p>「必」「上」「馬」のように、手びきが2つ以上の書き順を挙げている字は出題しない。</p><p>字の線は <a href="https://github.com/KanjiVG/kanjivg" target="_blank" rel="noopener">KanjiVG</a>（Ulrich Apel、<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>）を並べ替えて使った。並べ替えたデータも同じ条件で使える。</p></details>
 </main>
@@ -166,24 +166,24 @@ const link=n=>WEB?`https://arce-nyan.github.io/kakijun-kakuzuke/r/${n}/`:'https:
 const IOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const TOUCH=matchMedia('(pointer:coarse)').matches;
 // 「Xに投稿する」は、どの端末でもXの投稿画面を直接開く。画像を付けて開くことはブラウザからはできないので、コピーしておいて貼り付けてもらう
-// ios：画像をコピーしながらXアプリを開く　sheet：Xを開くだけ　pc：コピーが済んでから開く　save：コピーもできない所
-const COPY='名刺の画像もコピーされ、Xで貼り付けられる。',HINT={ios:COPY,pc:COPY,sheet:'',save:`名刺の画像は、${TOUCH?'長押し':'右クリック'}で保存できる。`};
-let shot=null,how='save',full='';
+// ios：画像をコピーしながらXアプリを開く　pc：コピーが済んでから開く　open：Xを開くだけ
+const COPY='名刺の画像もコピーされ、Xで貼り付けられる。',HOLD=`名刺の画像は、${TOUCH?'長押し':'右クリック'}で保存できる。`;
+let shot=null,how='open';
 const can=f=>{try{return !!f()}catch(e){return false}};
-function able(){const copy=can(()=>window.ClipboardItem&&navigator.clipboard.write);
-  const sheet=TOUCH&&can(()=>navigator.canShare({files:[new File(['0'],'a.png',{type:'image/png'})]}));
-  how=!TOUCH?(WEB&&copy?'pc':'save'):sheet?(IOS&&copy?'ios':'sheet'):'save';$('hint').textContent=HINT[how];$('give').hidden=!sheet}
-// 押す前に画像を作っておく。押してから作ると、共有画面が開かない端末がある
-function prepare(n){shot=null;full=words(n)+link(n);$('img').removeAttribute('src');able();
+function able(){const copy=WEB&&can(()=>window.ClipboardItem&&navigator.clipboard.write),sheet=can(()=>navigator.canShare({files:[new File(['0'],'a.png',{type:'image/png'})]}));
+  how=!copy?'open':IOS?'ios':TOUCH?'open':'pc';$('save').hidden=!WEB||IOS&&!sheet;$('hint').textContent=how!=='open'?COPY:$('save').hidden?HOLD:''}
+// 押す前に画像を作っておく。押してから作ると、保存の画面が開かない端末がある
+function prepare(n){shot=null;$('img').removeAttribute('src');able();
   const a=$('post');a.href='https://x.com/intent/tweet?'+new URLSearchParams({text:words(n),url:link(n)});a.target=TOUCH&&self===top?'_self':'_blank';
   picture(S.lvl,S.name).then(c=>c.toBlob(b=>{shot=new File([b],'kakijun-meishi.png',{type:'image/png'});$('img').src=URL.createObjectURL(b)},'image/png'))}
 const copyShot=()=>navigator.clipboard.write([new ClipboardItem({'image/png':shot})]);
 function post(e){try{sessionStorage.setItem('kakijun-end',JSON.stringify(S))}catch(x){}
   if(!shot)return;if(how==='ios'){try{copyShot().catch(()=>{})}catch(x){}return}
   if(how==='pc'){e.preventDefault();const go=()=>{const w=open($('post').href,'_blank');if(w)w.opener=null;else location.href=$('post').href};copyShot().then(go,go)}}
-// 端末の共有画面へ画像を渡す。iPhoneは、画像と文を同時に渡すと失敗する報告があるので、画像だけを渡し、文はコピーしておく
-async function give(){if(!shot)return;if(IOS)navigator.clipboard?.writeText(full).catch(()=>{});
-  try{await navigator.share(IOS?{files:[shot]}:{files:[shot],text:full})}catch(x){if(x.name!=='AbortError'){$('give').hidden=true;$('hint').textContent=HINT.save}}}
+// 画像の保存。iPhoneの「写真」に入れるには端末の画面を通す必要があるので、それを開く。ほかはそのまま保存する
+async function save(){if(!shot)return;
+  if(IOS){try{await navigator.share({files:[shot]})}catch(x){if(x.name!=='AbortError'){$('save').hidden=true;$('hint').textContent=HOLD}}return}
+  const a=document.createElement('a');a.href=$('img').src;a.download=shot.name;a.click()}
 
 const G={
 "右": [
@@ -304,7 +304,7 @@ function done(mine){if(!open_)return;open_=false;cancelAnimationFrame(raf);const
   ps.forEach((p,j)=>{if(d.bad[j]===j+1)return;const a=p.getPointAtLength(0),b=p.getPointAtLength(p.getTotalLength()*.5),T=document.createElementNS('http://www.w3.org/2000/svg','text');
    const x=a.x*.72+b.x*.28,y=a.y*.72+b.y*.28;T.setAttribute('x',Math.max(7,Math.min(102,x)));T.setAttribute('y',Math.max(10,Math.min(106,y+4)));T.textContent=j+1;sv.append(T)})});
  $('p'+right).querySelector('.maru').classList.add('on');$('p'+mine).classList.add('mine');$('two').className='done';$('why').textContent=d.y;judge(mine===right)}
-$('begin').onclick=start;$('next').onclick=next;$('again').onclick=home;$('post').onclick=post;$('give').onclick=give;
+$('begin').onclick=start;$('next').onclick=next;$('again').onclick=home;$('post').onclick=post;$('save').onclick=save;
 const boot=d=>{if(d&&d.qs&&d.qs.length){Object.assign(S,d);S.qs.forEach(q=>seen.add(q.c));if(S.scr==='play'){if(S.log.length>S.i)S.i=S.log.length;if(S.i<S.qs.length){show('play');ask();return}end();return}if(S.scr==='end'){end();return}}home()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);// Xから戻る操作で戻ってきたときは、結果の画面を出し直す
 const kept=()=>{try{return performance.getEntriesByType('navigation')[0]?.type==='back_forward'&&JSON.parse(sessionStorage.getItem('kakijun-end'))}catch(e){return null}};
