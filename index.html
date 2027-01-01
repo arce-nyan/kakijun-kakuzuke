@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>書き順格付け</title>
+<meta name="description" content="同じ漢字が2つの書き順で書かれていく。学校で教えるのはどっち？ 外すたびに名刺が粗末になる5問。">
+<link rel="canonical" href="https://arce-nyan.github.io/kakijun-kakuzuke/">
+<meta property="og:type" content="website"><meta property="og:title" content="書き順格付け"><meta property="og:description" content="同じ漢字が2つの書き順で書かれていく。学校で教えるのはどっち？ 外すたびに名刺が粗末になる5問。">
+<meta property="og:url" content="https://arce-nyan.github.io/kakijun-kakuzuke/"><meta property="og:image" content="https://arce-nyan.github.io/kakijun-kakuzuke/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23cf3319'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Shippori+Mincho:wght@700&family=Yomogi&display=swap">
+<style>
+:root{color-scheme:light;--bg:#cf3319;--ink:#1b1512;--shu:#d8300f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:#fff;font:600 17px/1.65 'Klee One','Hiragino Maru Gothic ProN',sans-serif;overflow-x:clip}
+main{max-width:560px;margin:auto;padding:18px 16px 40px}
+h1{font-size:clamp(34px,10vw,48px);line-height:1.15;margin:0}
+h2{font-size:clamp(18px,5.1vw,22px);line-height:1.35;margin:0}p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
+.main{display:block;width:100%;min-height:54px;border:0;background:var(--ink);color:#fff;font-size:19px}
+.sub{display:block;width:100%;min-height:54px;border:2px solid #fff;background:none;color:#fff;font-size:18px}
+a.main{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.main:disabled{background:#a02410;color:#ffd9cf;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 名刺。data-l が格：0箔押し 1四色刷り 2一色刷り 3かすれたコピー 4裏紙 5白紙 */
+.slot{width:var(--cw,290px);max-width:100%;overflow:hidden;padding-bottom:8px}
+.card{position:relative;width:100%;aspect-ratio:91/55;container-type:inline-size;background:#fff;color:#15171c;overflow:hidden;font-family:'Shippori Mincho','Hiragino Mincho ProN',serif}
+.card b,.card input{position:absolute;left:9%;bottom:17%;width:82%;margin:0;padding:0;border:0;background:none;font:700 15cqw/1.15 'Shippori Mincho','Hiragino Mincho ProN',serif;color:inherit;letter-spacing:.06em;white-space:nowrap;overflow:hidden}
+.card span{position:absolute;left:9.5%;bottom:47%;font-size:6.2cqw;line-height:1.2}
+.card i{position:absolute;inset:0;pointer-events:none}
+.card[data-l="0"]{background:#fdfbf5;box-shadow:0 4px 0 #a87c1c}
+.card[data-l="0"] i{inset:4.5cqw;border:.7cqw solid #b8902f}
+.card[data-l="0"] b,.card[data-l="0"] input,.card[data-l="0"] span{color:#8f6a14}
+.card[data-l="0"] b{background:linear-gradient(105deg,#8f6a14 0 38%,#d9b95a 50%,#8f6a14 62%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card[data-l="1"] i::before,.card[data-l="1"] i::after,.card[data-l="2"] i::before{content:"";position:absolute;right:7cqw;top:6cqw;width:22cqw;aspect-ratio:1;border-radius:50%}
+.card[data-l="1"] i::before{background:#00a3e0;box-shadow:-13cqw 0 0 #ffd400;mix-blend-mode:multiply}
+.card[data-l="1"] i::after{background:#e5007e;right:13.5cqw;top:14cqw;mix-blend-mode:multiply}
+.card[data-l="2"] i::before,.card[data-l="3"] i::before{background:radial-gradient(#15171c 28%,transparent 32%) 0 0/2.4cqw 2.4cqw}
+.card[data-l="3"]{background:#ecebe6}
+.card[data-l="3"] i::before{content:"";position:absolute;right:7cqw;top:6cqw;width:22cqw;aspect-ratio:1;border-radius:50%}
+.card[data-l="3"] i::after{content:"";position:absolute;left:61%;top:0;bottom:0;width:1.1cqw;background:#15171c;opacity:.55}
+.card[data-l="3"] .ink{position:absolute;inset:0;filter:url(#copy);transform:rotate(-2.2deg)}
+.card .ink{position:absolute;inset:0}
+.card[data-l="4"]{background:#d8d0bd}
+.card[data-l="4"] i::before{content:"御見積書  数量 1,000  単価 4.2  合計 4,200";position:absolute;inset:8cqw;transform:scaleX(-1);font:6.4cqw/1.75 sans-serif;opacity:.2}
+.card[data-l="4"] b,.card[data-l="4"] span{font-family:'Yomogi','Klee One',cursive;font-weight:400;transform:rotate(-4deg);color:#26324a}
+.card[data-l="5"] .ink{display:none}
+.card input:focus-visible{outline:2px solid #15171c;outline-offset:3px}
+.feed .card{animation:feed 1s steps(10) both}
+@keyframes feed{from{transform:translateY(-102%)}to{transform:none}}
+
+.card[data-l="1"] i::before,.card[data-l="1"] i::after{width:19cqw;top:4cqw}.card[data-l="1"] i::after{top:12cqw;right:13cqw}
+.card input{border-bottom:2px dashed #b8902f}.card input::placeholder{color:#8f6a14;opacity:.55;font-size:.62em;letter-spacing:0}
+#start{display:grid;gap:26px;padding-top:22px}#hero{--cw:min(100%,360px)}
+#start label{font-size:15px}
+.bar{display:flex;align-items:center;gap:14px;min-height:60px}#mini{--cw:92px;width:92px;flex:none}
+.bar p{font-size:15px}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.masu{border:0;padding:0;background:#fff;color:var(--ink);aspect-ratio:1;outline:0 solid var(--ink);position:relative}
+.masu[aria-pressed=true]{outline-width:6px}
+.masu svg{width:100%;height:100%;display:block}
+.masu path{fill:none;stroke:var(--ink);stroke-width:5.4;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+.masu .now{stroke:var(--shu)}.masu .far{stroke:#b9b2ab}
+.masu .grid{stroke:#f0b9ab;stroke-width:.7;stroke-dasharray:2.4 2.4;visibility:visible;stroke-linecap:butt}
+.masu .maru{stroke:var(--shu);stroke-width:3.4;stroke-dasharray:1;stroke-dashoffset:1}
+.masu .maru.on{visibility:visible;animation:maru .7s ease-out forwards}
+@media (prefers-reduced-motion:reduce){.masu .maru.on{stroke-dashoffset:0}}
+@keyframes maru{to{stroke-dashoffset:0}}
+.masu text{font:600 11px 'Klee One',sans-serif;fill:var(--shu);text-anchor:middle;stroke:#fff;stroke-width:3.4;paint-order:stroke}
+#result{display:grid;gap:16px;padding-top:4px}#slot{--cw:250px}
+#paper,#lastp{margin-top:-10px}
+.src{font-size:14px}.src a{display:inline-block;padding:6px 14px 6px 0}
+#end{display:grid;gap:18px;padding-top:18px}#last{--cw:min(100%,360px)}
+#list{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:16px}#list li{display:grid;grid-template-columns:4em minmax(0,1fr)}
+#pic{margin:0;font-size:15px}#pic img{width:100%;display:block}#about{margin-top:18px}details{font-size:15px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline}details p+p{margin-top:8px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="copy" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 5.1" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
+<main>
+<section id="start"><h1>学校の書き順は<br>どっち？</h1><div><div class="slot" id="hero"></div><label for="name">名刺に入れる名前。空欄でも遊べる</label></div>
+<p>同じ漢字が2つの書き順で書かれていく。学校で教えるほうに、この名刺を賭ける。外すたびに名刺が粗末になり、5回外すと白紙になる。</p>
+<button class="main" id="begin">名刺を賭けて始める</button></section>
+<section id="play" hidden><div class="bar"><div id="mini"></div><div><p id="no"></p><h2>学校の書き順はどっち？</h2></div></div>
+<div id="pair"></div>
+<button class="main" id="go" disabled>どちらかのますを選ぶ</button>
+<div id="result" hidden><h2 id="verdict"></h2><div class="slot" id="slot"></div><p id="paper"></p><p id="why"></p>
+<p class="src" id="src"></p><button class="main" id="next"></button></div></section>
+<section id="end" hidden><h1 id="score"></h1><div class="slot" id="last"></div><p id="lastp"></p><ul id="list"></ul>
+<a class="main" id="post" target="_blank" rel="noopener" href="https://x.com/intent/tweet">Xに結果を投稿する</a>
+<button class="sub" id="save">名刺の画像を保存する</button>
+<figure id="pic" hidden><img id="img" alt="結果の名刺"><figcaption>長押しでも保存できる</figcaption></figure>
+<button class="sub" id="again">新しい名刺でもう一度</button></section>
+<details id="about"><summary>正解の決め方と出典</summary><p>正解は、文部省<a href="https://ndlsearch.ndl.go.jp/books/R100000002-I000000984674" target="_blank" rel="noopener">『筆順指導の手びき』</a>（1958年）が示す書き順。教科書の書き順のもとになっている。手びき自身は、ほかの書き順を誤りとはしていない（26ページ）。</p><p>「必」「上」「馬」のように、手びきが2つ以上の書き順を挙げている字は出題しない。</p><p>字の線は <a href="https://github.com/KanjiVG/kanjivg" target="_blank" rel="noopener">KanjiVG</a>（Ulrich Apel、<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>）を並べ替えて使った。並べ替えたデータも同じ条件で使える。</p></details>
+</main>
+<script>
+{
+const ROLE=['書き順名人','書き順係','書き順見習い','うろ覚え','書けない人',''];
+const PAPER=['箔押しの名刺','4色刷りの名刺','1色刷りの名刺','かすれたコピー','裏紙に手書き','刷る価値なし'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const card=(l,edit)=>`<div class="card" data-l="${l}"><div class="ink"><i></i><span>${ROLE[l]}</span>${edit?`<input id="name" aria-label="名刺に入れる名前" maxlength="12" style="${fit(S.name)}" autocomplete="off" placeholder="名前を書く" value="${esc(S.name)}">`:`<b style="${fit(S.name)}">${esc(S.name)}</b>`}</div></div>`;
+// 名前の長さに合わせて字の大きさを決める。半角は0.6文字と数える
+const fit=s=>{const w=[...s].reduce((a,c)=>a+(c.codePointAt(0)>0x2e7f?1:.6),0);return w>5?`font-size:${(77/(w*1.07)).toFixed(1)}cqw`:''};
+const $=i=>document.getElementById(i);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const S={name:'',scr:'start',i:0,lvl:0,log:[],qs:[]};
+try{S.name=localStorage.getItem('kakijun-name')||''}catch(e){}
+function show(id){S.scr=id;for(const x of ['start','play','end'])$(x).hidden=x!==id;$('about').hidden=id==='play';scrollTo(0,0)}
+function start(){S.name=$('name').value.trim();try{localStorage.setItem('kakijun-name',S.name)}catch(e){}
+  S.i=0;S.lvl=0;S.log=[];S.qs=draw();show('play');ask()}
+function top5(){$('mini').innerHTML=card(S.lvl);$('no').textContent=`${S.i+1}問目（全${S.qs.length}問）`}
+function judge(ok){S.log.push(ok);if(!ok)S.lvl=Math.min(5,S.lvl+1);
+  $('verdict').textContent=ok?'正解。名刺はそのまま':'はずれ。名刺が刷り直された';
+  $('slot').className='slot'+(ok||calm?'':' feed');$('slot').innerHTML=card(S.lvl);$('paper').textContent=PAPER[S.lvl];
+  $('mini').innerHTML=card(S.lvl);$('result').hidden=false;$('go').hidden=true;
+  $('next').textContent=S.i+1<S.qs.length?'次の問題へ':'最後の名刺を見る';
+  setTimeout(()=>$('result').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}),calm?0:500)}
+function next(){S.i++;if(S.i<S.qs.length){scrollTo(0,0);ask()}else end()}
+function end(){show('end');const n=S.log.filter(Boolean).length;$('score').textContent=`5問中${n}問正解`;
+  $('last').innerHTML=card(S.lvl);$('lastp').textContent=PAPER[S.lvl];$('post').href=postUrl(n);prepare();$('list').innerHTML=S.qs.map((q,i)=>`<li><b>${S.log[i]?'正解':'はずれ'}</b>${row(q)}</li>`).join('')}
+function home(){show('start');$('hero').innerHTML=card(0,true);const n=$('name');n.oninput=()=>{n.style.cssText=fit(n.value)}}
+// X投稿。文面はこの1か所。GitHub Pagesでは、成績ごとのページ r/正解数/ を載せるので、Xに名刺の画像が出る
+const RANK=['書き順名人','書き順係','書き順見習い','うろ覚え','書けない人','刷る価値なし'];
+const WEB=location.hostname.endsWith('github.io');
+const postUrl=n=>'https://x.com/intent/tweet?'+new URLSearchParams({text:`学校の書き順当て「書き順格付け」で5問中${n}問正解で「${RANK[5-n]}」でした！\n#書き順格付け\n`,url:WEB?`https://arce-nyan.github.io/kakijun-kakuzuke/r/${n}/`:'https://claude.ai/artifact/SbkpKut3rJBC2Wrf2JwfSg'});
+// 名刺の画像（1200×630）。名前が空なら、名前の所に肩書を刷る
+async function picture(l,name){
+  const c=document.createElement('canvas');c.width=1200;c.height=630;const g=c.getContext('2d');
+  const W=760,H=W*55/91,u=W/100,X=64,Y=(630-H)/2,big=name||RANK[l],small=name?ROLE[l]:'書き順格付け',hand=l===4;
+  const fam=hand?"'Yomogi'":"'Shippori Mincho'",wt=hand?400:700,w=[...big].reduce((a,ch)=>a+(ch.codePointAt(0)>0x2e7f?1:.6),0),px=u*Math.min(15,77/w);
+  try{await Promise.all([document.fonts.load(`${wt} 60px ${fam}`,big+small),document.fonts.load("600 60px 'Klee One'",'5問中0123正解')])}catch(e){}
+  g.fillStyle='#cf3319';g.fillRect(0,0,1200,630);
+  if(l===0){g.fillStyle='#a87c1c';g.fillRect(X,Y+6,W,H)}
+  g.fillStyle=['#fdfbf5','#fff','#fff','#ecebe6','#d8d0bd','#fff'][l];g.fillRect(X,Y,W,H);
+  const k=document.createElement('canvas');k.width=W;k.height=Math.ceil(H);const q=k.getContext('2d'); // 刷る部分だけの層
+  const disc=(r,t,d,f)=>{q.beginPath();q.arc(W-r*u-d*u/2,t*u+d*u/2,d*u/2,0,7);if(f){q.fillStyle=f;q.fill()}};
+  if(l===0){q.strokeStyle='#b8902f';q.lineWidth=.7*u;q.strokeRect(4.5*u,4.5*u,W-9*u,H-9*u)}
+  if(l===1){q.globalCompositeOperation='multiply';disc(20,4,19,'#ffd400');disc(7,4,19,'#00a3e0');disc(13,12,19,'#e5007e');q.globalCompositeOperation='source-over'}
+  if(l===3){q.translate(W/2,H/2);q.rotate(-2.2*Math.PI/180);q.translate(-W/2,-H/2)}
+  if(l===2||l===3){q.save();disc(7,6,22);q.clip();q.fillStyle='#15171c';for(let a=W-30*u;a<W;a+=2.4*u)for(let b=5*u;b<30*u;b+=2.4*u){q.beginPath();q.arc(a,b,.68*u,0,7);q.fill()}q.restore()}
+  if(l===3){q.globalAlpha=.55;q.fillRect(W*.61,-20,1.1*u,H+40);q.globalAlpha=1}
+  if(l===4){q.save();q.translate(W,0);q.scale(-1,1);q.globalAlpha=.2;q.font=`${5.6*u}px sans-serif`;q.fillText('御見積書　数量 1,000　単価 4.2',8*u,14*u);q.fillText('合計 4,200',8*u,26*u);q.restore();q.translate(9*u,H*.8);q.rotate(-4*Math.PI/180);q.translate(-9*u,-H*.8)}
+  if(l<5){const gold=q.createLinearGradient(9*u,0,80*u,20*u);[[0,'#8f6a14'],[.4,'#8f6a14'],[.55,'#d9b95a'],[.7,'#8f6a14'],[1,'#8f6a14']].forEach(s=>gold.addColorStop(...s));
+    q.fillStyle=l===0?'#8f6a14':hand?'#26324a':'#15171c';q.font=`${wt} ${6.2*u}px ${fam}`;q.fillText(small,9.5*u,H*.53);if(l===0)q.fillStyle=gold;q.font=`${wt} ${px}px ${fam}`;q.fillText(big,9*u,H*.8)}
+  if(l===3){q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='destination-out';let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<9000;i++){q.beginPath();q.arc(r()*W,r()*H,.5+r()*1.9,0,7);q.fill()}}
+  g.drawImage(k,X,Y);g.fillStyle='#fff';g.textAlign='center';const cx=X+W+(1200-X-W)/2;
+  g.font="600 62px 'Klee One'";g.fillText('5問中',cx,215);g.fillText('正解',cx,470);g.font="600 150px 'Klee One'";g.fillText(`${5-l}問`,cx,370);
+  return c}
+// 終わりの画面で先に作っておく（押した瞬間に渡さないと、共有の画面が開かない端末があるため）
+let shot=null;
+function prepare(){shot=null;$('pic').hidden=true;const l=S.lvl,nm=S.name;picture(l,nm).then(c=>c.toBlob(b=>{shot=new File([b],'kakijun-meishi.png',{type:'image/png'});$('img').src=URL.createObjectURL(b)},'image/png'))}
+async function give(){if(!shot)return;$('pic').hidden=false;
+  if(navigator.canShare&&navigator.canShare({files:[shot]})){try{await navigator.share({files:[shot]})}catch(e){}return}
+  if(WEB){const a=document.createElement('a');a.href=$('img').src;a.download=shot.name;a.click()}}
+
+const G={
+"右": [
+"M53.5,21.5c0.62,1.12,0.69,2.23,0.25,4C49.62,42,39.5,61,25.25,74.25",
+"M13,42.15c1.9,0.56,5.9,0.52,7.79,0.34c23.41-2.24,49.76-5.74,67.67-6.3c3.24-0.1,6.45,0.31,9.17,0.81",
+"M41.75,66.5c0.75,0.75,1.35,1.93,1.54,2.95c0.94,5,2.38,16.66,3.07,22.76c0.24,2.15,0.39,2.8,0.39,3.54",
+"M43.25,68c5.25-0.5,29.75-3.25,37-3.75c1.75-0.12,3.24,1.52,3,2.75c-1,5.12-3.38,18-4.5,23.25",
+"M47,93.25c5.79-0.2,19.51-1.58,28.25-2.23c2.21-0.17,4.18-0.27,5.75-0.27"
+],
+"左": [
+"M20.75,40.17c2.95,0.49,5.68,0.29,8.64-0.05c14.5-1.68,29.75-4.47,47.22-5.96c2.83-0.24,5.87-0.58,8.64,0.26",
+"M55.48,12.5c0.27,1.57,0.21,4.18-0.29,5.93C46.59,48.64,32.07,74.14,11.25,91",
+"M43.25,64.59c1.25,0.29,2.38,0.29,3.86,0.17c4.86-0.37,17.91-2.17,26.92-3.77c1.88-0.33,3.97-0.5,5.97-0.11",
+"M58.54,66.75c1.04,1.04,1.91,2.62,1.91,4.03c0,6.84,0.04,13.22,0.04,18.72",
+"M28.5,92.25c2.76,0.84,5.92,0.51,8.75,0.34c14.54-0.9,32.08-2.65,48.13-3.26c3.25-0.12,6.38-0.17,9.49,0.93"
+],
+"田": [
+"M18.25,27.48c1.2,1.2,2.11,2.68,2.28,3.95C22,42.25,23.52,62.11,24.81,80c0.17,2.4,0.34,3.75,0.49,6",
+"M20.85,29.29c8.52-0.54,50.04-3.17,61.58-4.05c4.84-0.37,7.32,2.01,7.04,5.63c-0.69,8.8-2.83,30.69-3.99,46.64c-0.18,2.44-0.34,4.75-0.47,6.86",
+"M53.25,29c0.88,0.88,1.19,2.12,1.19,3.5c0,9.52,0.31,46.37,0.31,47.25",
+"M24,55.5c5.75-0.5,55.12-3.25,62.5-3.5",
+"M25.98,83.07c14.77-0.82,39.39-2.07,58.18-2.83"
+],
+"九": [
+"M41.88,14.38c1,1.38,1.5,3.25,1.5,5.12c0,40.13-9.12,57.5-28.5,68.75",
+"M13.5,45.75c2.88,0.85,5.78,0.05,8.58-0.66c8.47-2.14,39.88-9.79,40.92-9.84c2.5-0.12,4.75,0.5,4.25,4.75c-0.5,4.25-5.5,20.75-7,32.5c-2.23,17.46,2,19.37,18.21,19.37c13.79,0,19.01-1.07,19.27-10.12"
+],
+"万": [
+"M14.38,24.73c2.3,0.54,6.52,0.78,8.81,0.54c21.57-2.27,44.44-5.64,64.9-5.98c3.83-0.06,6.12,0.26,8.04,0.53",
+"M51,41.5c1.45,0.7,3.19,1.43,5.19,1.74c7.31,1.14,17.05,1.94,22.64,1.5c4.64-0.37,6.38,1.08,5.17,4.73C77.88,68,72.75,78.75,63.87,90.4c-7.6,9.97-10.12,3.22-12.62,0.2",
+"M51.75,25.5c0.5,2,0.22,3.78-0.21,5.89C48.95,43.8,34.75,73.38,13.56,87.97"
+],
+"区": [
+"M18.88,23.93c2.78,0.65,5.74,0.51,8.58,0.17c18.07-2.16,35.69-3.8,51.98-5.95c3.2-0.42,5.17-0.25,6.79,0.02",
+"M68.57,30.43c0.25,1.37,0.29,2.74-0.47,4.76C62,51.38,49.62,64.75,32.9,75.75",
+"M35.75,43.25C51.07,47.69,70.34,63.1,78,72.5",
+"M20.36,25.3c0.73,0.73,1,2.18,1,3.7c0,11.28,0,48.74,0,57.34c0,4.4,0.77,5.33,5.02,4.74c16.58-2.31,44.87-3.94,59.2-3.66c3.34,0.07,6.17,0.23,8.23,0.68"
+],
+"希": [
+"M67.18,8.43c0.07,1.07-0.18,2.43-1.16,3.52C57,22,44.5,27.25,24,33",
+"M36.75,15.25c16,0.5,32,5.5,42,13.5",
+"M52.88,27.75c0.11,1.02,0.35,2.66-0.23,4.09c-4.4,10.91-15.52,26.78-40.01,39.18",
+"M13.75,43.32c1.89,0.54,5.36,0.66,7.25,0.54c17.35-1.11,47.17-5.49,68.88-5.98c3.15-0.07,5.04,0.26,6.62,0.53",
+"M34.25,60c0.94,0.94,1.34,2.09,1.34,3.21c0,5.35,0.04,16.35,0.06,23.29c0,1.86,0.01,3.42,0.01,4.51",
+"M36.34,60.84c3.48-0.24,39.04-4.38,41.63-4.53c3.05-0.17,4.35,0.81,4.35,4.53c0,10.42,0.06,14.54-0.78,22.66c-0.67,6.55-4.88,0.31-6.04-0.88",
+"M56.49,46.25c0.94,0.94,1.59,2.62,1.59,4.21c0,3.65-0.12,30.52-0.16,43.79c-0.01,3.24-0.02,5.67-0.02,6.75"
+],
+"書": [
+"M30.74,20.63c2.01,0.49,3.84,0.58,5.91,0.39c9.45-0.89,28.54-2.97,37.54-3.64c2.92-0.22,4.18,1.24,3.66,3.55c-0.4,1.76-2.56,9.62-3.88,16.56",
+"M11.89,32.34c3.17,0.66,5.87,0.47,9.58,0.19c20.16-1.52,48.41-3.9,67.91-4.64c4.08-0.16,7.07,0.26,8.91,0.59",
+"M29.86,41.38c1.64,0.49,3.39,0.52,4.84,0.44c9.67-0.57,27.55-2.07,37.43-2.85c1.93-0.15,3.14-0.08,4.59,0.07",
+"M30.04,52.06c1.47,0.26,3.65,0.54,5.12,0.43c12.34-0.98,25.59-2.23,36.78-3.31c2.43-0.23,4.41-0.19,5.63-0.07",
+"M17,63.44c2,0.58,5.67,0.57,7.66,0.41c20.78-1.7,42.92-3.93,61.09-4.48c3.33-0.1,5.33,0.15,6.99,0.42",
+"M52.69,9.52c1.33,1.33,1.95,2.98,1.95,4.71c0,5.67,0.22,33.72,0.31,45.77",
+"M31.25,71.75c0.43,0.46,1.24,1.44,1.43,2.7c1.11,7.42,2.22,14.33,3.18,20.74c0.18,1.2,0.34,2.38,0.49,3.57",
+"M33.75,73.75c14.98-2.05,36.1-3.71,44.41-4.26c3.33-0.22,5.09,1.76,4.6,4.33c-0.99,5.22-2.01,11.55-3.81,19.41c-0.3,1.31-0.74,2.55-1.15,3.72",
+"M35.5,83.75C46.79,83.03,65.75,81.5,80.25,81",
+"M37.25,95.25c10.7-0.68,26.5-1.38,40.5-2"
+],
+"再": [
+"M20.75,17.62c2.88,0.5,5.66,0.36,8.25,0.18c10.51-0.74,34.77-3.08,47.88-3.68C79.6,14,82.32,14.06,85,14.64",
+"M27.95,33.19c0.87,0.87,1.71,2.61,1.71,4.6c0,5.59,0.06,36.62,0.14,51.96c0.02,3.76,0.03,3.62,0.03,7",
+"M30.4,35.14c6.16-0.81,29.91-3.74,40.97-4.9c4.95-0.52,6.69-0.16,6.69,5c0,12.41-0.03,49.71-0.03,57.99c0,8.16-5.29,3.01-7.62,1.32",
+"M51.92,19.12c0.73,0.73,1.27,2.51,1.27,3.89c0,12-0.07,29.38-0.07,45.12",
+"M30.64,52.05c13.11-1.05,29.86-2.67,46.3-3.38",
+"M11.88,71.73c3.87,0.77,6.97,0.77,10.25,0.43c18.58-1.95,45.25-4.28,63.62-4.88c3.43-0.11,8.25,0.07,11.63,0.79"
+],
+"飛": [
+"M29.75,20.75c1.75,0.38,3.47,0.54,5.18,0.32c10.79-1.38,22.63-3.15,29.59-4.61c2.03-0.42,3.9-0.07,3.48,2.54c-3.25,20.5,7.88,27.25,20.25,30.5c5.4,1.42,5.75,0.75,5.25-6.5",
+"M82.53,16.64c0.02,0.2,0.04,0.51-0.04,0.79c-0.47,1.66-3.2,5.31-6.94,7.54",
+"M75.89,30.33c3.32,1.44,8.59,5.9,9.42,8.13",
+"M49.87,25.75c1.06,1.06,1.46,2.5,1.46,3.75c0,0.87,0.02,42.99,0.03,59.88c0,2.89,0,5.05,0,6.12",
+"M38.5,30.88c0,0.8-0.39,1.6-1.06,2.57c-2.96,4.22-7.56,8.81-13.69,12.81",
+"M34.02,41.89c0.73,0.86,1.25,2.17,1.18,3.8C34.5,62.38,33,77.12,22.06,90.22",
+"M16.5,58.75c2.5,0.75,4.85,0.52,6.78,0.19C36.01,56.73,51,52.75,63.45,48.68c3.22-1.05,4.25,0.07,3.9,3.44c-2.73,26.63,5.85,34.96,21.9,41.38c5,2,6,0.88,5-6.5",
+"M83.28,56.14c0.02,0.2,0.05,0.51-0.05,0.79c-0.56,1.66-3.78,5.3-8.18,7.54",
+"M76,70.88c3.29,1.52,8.49,6.23,9.31,8.59"
+]
+};
+const J=['間違えやすい書き順のまとめ','https://jpnculture.net/kanji-kakijun/'];
+// bad：よくある間違いの順（数字は学校の書き順での画の番号）　p：手びきのページ　lv：出る順番
+const Q=[
+ {c:'右',lv:1,p:21,bad:[2,1,3,4,5],a:'左払いが先',y:'右は横画が長く、左払いが短い。この形は左払いから書く。有・布・希も同じ。'},
+ {c:'左',lv:1,p:21,bad:[2,1,3,4,5],a:'横画が先',y:'左は横画が短く、左払いが長い。この形は横画から書く。友・在・存も同じ。'},
+ {c:'九',lv:1,p:25,bad:[2,1],a:'左払いが先',y:'九と及は左払いから書く。力・刀・万・方は左払いがあとで、逆になる。'},
+ {c:'田',lv:1,p:15,bad:[1,2,4,3,5],a:'中は縦が先',y:'縦と横が交わる字は、ほとんど横が先。田と王の仲間に限って、縦が先になる。'},
+ {c:'万',lv:2,p:25,bad:[1,3,2],a:'左払いは最後',y:'万は左払いがあと。力・刀・方も同じ。九と及は左払いが先で、逆になる。',s:['間違えやすい書き順15字','https://shindan.kosazukari.com/column/kakijun-machigaeyasui-kanji-ranking']},
+ {c:'区',lv:2,p:19,bad:[1,4,2,3],a:'囲みは最後に閉じる',y:'国のような囲みは外側が先。区と医は、上の横画、中、囲みの順に書く。'},
+ {c:'希',lv:2,p:21,bad:[1,2,4,3,5,6,7],a:'3画目は左払い',y:'3画目は左払い。右・有・布と同じ決まりで、横画が長く、左払いが短い。'},
+ {c:'書',lv:2,p:20,bad:[1,2,3,6,4,5,7,8,9,10],a:'縦画は6画目',y:'上の部分は、横画を全部書いてから、縦画を最後に通す。'},
+ {c:'再',lv:3,p:16,bad:[1,2,3,5,4,6],a:'4画目は縦',y:'4画目は縦。田の仲間なので、中は縦が先。角や由も同じ。'},
+ {c:'飛',lv:3,p:95,bad:[4,1,2,3,5,6,7,8,9],a:'縦画は4画目',y:'縦画は4画目。右上の3画を書いてから下ろす。真ん中の縦から書き始める間違いが多い。'}];
+const mixup=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// 易しい字から2問、中くらい2問、最後に1問。初回の最後は「飛」
+let played=0;
+const draw=()=>{const t=l=>mixup(Q.filter(q=>q.lv===l));const z=played++?t(3)[0]:Q.find(q=>q.c==='飛');return[...t(1).slice(0,2),...t(2).slice(0,2),z].map(q=>({c:q.c,flip:Math.random()<.5}))};
+const of=q=>Q.find(x=>x.c===q.c);const row=q=>`${q.c}：${of(q).a}`;
+let pick=-1,raf=0,side=[];
+function ask(){cancelAnimationFrame(raf);top5();pick=-1;const q=S.qs[S.i],d=of(q),n=G[q.c].length,good=Array.from({length:n},(_,i)=>i+1);$('result').hidden=true;
+ side=q.flip?[d.bad,good]:[good,d.bad];
+ $('pair').innerHTML=side.map((o,i)=>`<button class="masu" id="p${i}" aria-pressed="false" aria-label="${i?'右':'左'}のます"><svg viewBox="0 0 109 109"><path class="grid" d="M54.5 0V109M0 54.5H109"/>${o.map(k=>`<path pathLength="1" stroke-dasharray="1" d="${G[q.c][k-1]}"/>`).join('')}<path class="maru" pathLength="1" d="M60 5C24 2 3 26 5 57c2 31 24 49 52 47 30-2 49-24 47-52C102 24 84 7 52 6"/></svg></button>`).join('');
+ side.forEach((o,i)=>$('p'+i).onclick=()=>choose(i));
+ const g=$('go');g.hidden=false;g.disabled=true;g.textContent='どちらかのますを選ぶ';g.onclick=()=>done(pick);write(n)}
+function choose(i){if(pick===-2)return;pick=i;[0,1].forEach(j=>$('p'+j).setAttribute('aria-pressed',j===i));$('go').disabled=false;$('go').textContent=`${i?'右':'左'}のますに賭ける`}
+// 1画0.5秒、画の間0.14秒。両方のますが同じ拍で進む
+function write(n){const PS=[0,1].map(i=>[...$('p'+i).querySelectorAll('path:not(.grid):not(.maru)')]);const on=.5,gap=.14,loop=n*(on+gap)+1.4;let t0=0;
+ const tick=now=>{t0=t0||now;const t=((now-t0)/1000)%loop;
+  for(const ps of PS)ps.forEach((p,i)=>{const u=(t-i*(on+gap))/on;p.style.visibility=u>0?'visible':'hidden';p.style.strokeDashoffset=u>=1?0:1-Math.max(0,u);p.classList.toggle('now',u>0&&u<1)});
+  raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
+function done(mine){cancelAnimationFrame(raf);pick=-2;const q=S.qs[S.i],d=of(q),right=q.flip?1:0;
+ side.forEach((o,i)=>{const sv=$('p'+i).querySelector('svg'),ps=[...sv.querySelectorAll('path:not(.grid):not(.maru)')];
+  ps.forEach((p,j)=>{p.style.visibility='visible';p.style.strokeDashoffset=0;const diff=d.bad[j]!==j+1;p.setAttribute('class',diff?'':'far')});
+  ps.forEach((p,j)=>{if(d.bad[j]===j+1)return;const a=p.getPointAtLength(0),b=p.getPointAtLength(p.getTotalLength()*.5),T=document.createElementNS('http://www.w3.org/2000/svg','text');
+   const x=a.x*.72+b.x*.28,y=a.y*.72+b.y*.28;T.setAttribute('x',Math.max(7,Math.min(102,x)));T.setAttribute('y',Math.max(10,Math.min(106,y+4)));T.textContent=j+1;sv.append(T)})});
+ $('p'+right).querySelector('.maru').classList.add('on');
+ $('why').textContent=d.y;const s=d.s||J;
+ $('src').innerHTML=`<a href="https://ndlsearch.ndl.go.jp/books/R100000002-I000000984674" target="_blank" rel="noopener">『筆順指導の手びき』${d.p}ページ</a><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`;judge(mine===right)}
+$('begin').onclick=start;$('save').onclick=give;$('next').onclick=next;$('again').onclick=home;
+const boot=d=>{if(d&&d.qs&&d.qs.length){Object.assign(S,d);if(S.scr==='play'){if(S.log.length>S.i)S.i=S.log.length;if(S.i<S.qs.length){show('play');ask();return}end();return}if(S.scr==='end'){end();return}}home()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
