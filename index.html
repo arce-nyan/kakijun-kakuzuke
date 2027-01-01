@@ -76,7 +76,7 @@ h1{font-size:clamp(44px,14.6vw,80px);line-height:1.1}
 @media (prefers-reduced-motion:reduce){.masu .maru.on{stroke-dashoffset:0}}
 @keyframes maru{to{stroke-dashoffset:0}}
 .masu text{font:600 12px 'Klee One',sans-serif;fill:var(--red);text-anchor:middle;stroke:#fff;stroke-width:3.4;paint-order:stroke}
-#why{position:absolute;left:0;right:0;bottom:0;height:50px;font-size:16px;line-height:25px}
+#two:not(.done) #why{display:none}#why{position:absolute;left:0;right:0;bottom:0;height:50px;font-size:16px;line-height:25px}
 .desk{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;width:100%}
 .bet{margin:auto 0;display:flex;gap:14px;align-items:center}#paper{flex:1;font-size:16px;line-height:1.5}
 #stake{position:relative;flex:none;--cw:clamp(186px,calc((100vh - 430px)*1.6),min(58vw,300px))}
@@ -165,14 +165,13 @@ const link=n=>WEB?`https://arce-nyan.github.io/kakijun-kakuzuke/r/${n}/`:'https:
 const IOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const TOUCH=matchMedia('(pointer:coarse)').matches;
 // 画像の渡し方。sheet：端末の共有画面へ　paste：画像をコピーして投稿画面で貼り付け　save：自分で保存して付ける
-const HINT={ios:'投稿文はコピーされる。Xの画面で貼り付ける。',sheet:'',paste:'名刺の画像はコピーされる。投稿画面で貼り付ける。',save:`名刺の画像は、${TOUCH?'長押し':'右クリック'}で保存して付ける。`};
+const HINT={ios:'投稿文もコピーされ、Xで貼り付けられる。',sheet:'',paste:'画像もコピーされ、投稿画面で貼り付けられる。',save:`名刺の画像は、${TOUCH?'長押し':'右クリック'}で保存できる。`};
 let shot=null,how='save',full='';
-function way(w){how=w;$('hint').textContent=HINT[w]}
+function way(w){how=w;$('hint').textContent=HINT[w];$('post').textContent=w==='save'?'Xに投稿する':'画像つきでXに投稿する'}
+function able(){try{if(TOUCH&&navigator.canShare&&navigator.canShare({files:[new File(['0'],'a.png',{type:'image/png'})]}))return IOS?'ios':'sheet'}catch(e){}return WEB&&!TOUCH&&window.ClipboardItem&&navigator.clipboard?.write?'paste':'save'}
 // 押す前に画像を作っておく。押してから作ると、共有画面が開かない端末がある
-function prepare(n){shot=null;full=words(n)+link(n);$('img').removeAttribute('src');$('hint').textContent='';$('post').href='https://x.com/intent/tweet?'+new URLSearchParams({text:words(n),url:link(n)});
-  picture(S.lvl,S.name).then(c=>c.toBlob(b=>{shot=new File([b],'kakijun-meishi.png',{type:'image/png'});$('img').src=URL.createObjectURL(b);
-    let can=false;try{can=TOUCH&&!!navigator.canShare&&navigator.canShare({files:[shot]})}catch(e){}
-    way(can?IOS?'ios':'sheet':WEB&&!TOUCH&&window.ClipboardItem&&navigator.clipboard?.write?'paste':'save')},'image/png'))}
+function prepare(n){shot=null;full=words(n)+link(n);$('img').removeAttribute('src');way(able());$('post').href='https://x.com/intent/tweet?'+new URLSearchParams({text:words(n),url:link(n)});
+  picture(S.lvl,S.name).then(c=>c.toBlob(b=>{shot=new File([b],'kakijun-meishi.png',{type:'image/png'});$('img').src=URL.createObjectURL(b)},'image/png'))}
 async function post(e){if(!shot||how==='save')return;e.preventDefault();
   if(how==='paste'){try{await navigator.clipboard.write([new ClipboardItem({'image/png':shot})])}catch(x){way('save')}
     const w=open($('post').href,'_blank');if(w)w.opener=null;else location.href=$('post').href;return}
