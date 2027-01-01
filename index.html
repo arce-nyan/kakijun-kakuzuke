@@ -1,29 +1,30 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>書き順格付け</title>
-<meta name="description" content="同じ漢字が2つの書き順で書かれていく。学校で教えるのはどっち？ 外すたびに名刺が粗末になる5問。">
+<meta name="description" content="同じ漢字が2つの書き順で書かれていく。学校で教えるのは、どっち？ 外すたびに名刺が粗末になる5問。">
 <link rel="canonical" href="https://arce-nyan.github.io/kakijun-kakuzuke/">
-<meta property="og:type" content="website"><meta property="og:title" content="書き順格付け"><meta property="og:description" content="同じ漢字が2つの書き順で書かれていく。学校で教えるのはどっち？ 外すたびに名刺が粗末になる5問。">
-<meta property="og:url" content="https://arce-nyan.github.io/kakijun-kakuzuke/"><meta property="og:image" content="https://arce-nyan.github.io/kakijun-kakuzuke/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website"><meta property="og:title" content="書き順格付け"><meta property="og:description" content="同じ漢字が2つの書き順で書かれていく。学校で教えるのは、どっち？ 外すたびに名刺が粗末になる5問。">
+<meta property="og:url" content="https://arce-nyan.github.io/kakijun-kakuzuke/"><meta property="og:image" content="https://arce-nyan.github.io/kakijun-kakuzuke/og.png?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23cf3319'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#cf3319">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Shippori+Mincho:wght@700&family=Yomogi&display=swap">
 <style>
-:root{color-scheme:light;--bg:#cf3319;--ink:#1b1512;--shu:#d8300f}
+:root{color-scheme:light;--red:#cf3319;--ink:#1b1512;--line:#8cbfae}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:#fff;font:600 17px/1.65 'Klee One','Hiragino Maru Gothic ProN',sans-serif;overflow-x:clip}
-main{max-width:560px;margin:auto;padding:18px 16px 40px}
-h1{font-size:clamp(34px,10vw,48px);line-height:1.15;margin:0}
-h2{font-size:clamp(18px,5.1vw,22px);line-height:1.35;margin:0}p{margin:0}
-button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
-.main{display:block;width:100%;min-height:54px;border:0;background:var(--ink);color:#fff;font-size:19px}
-.sub{display:block;width:100%;min-height:54px;border:2px solid #fff;background:none;color:#fff;font-size:18px}
-a.main{display:flex;align-items:center;justify-content:center;text-decoration:none}
-.main:disabled{background:#a02410;color:#ffd9cf;cursor:default}
-:focus-visible{outline:3px solid #fff;outline-offset:2px}
+body{margin:0;background:var(--red);color:#fff;font:600 17px/1.65 'Klee One','Hiragino Maru Gothic ProN',sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body[data-scr=end]{background:#fff;color:var(--ink)}
+.in,#about{max-width:560px;margin:auto;padding-left:16px;padding-right:16px}
+h1,h2,p,ul,ol{margin:0;padding:0}p{word-break:keep-all;overflow-wrap:anywhere}ul,ol{list-style:none}a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+#about p{word-break:normal}
+.main,.sub{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;font-size:19px;text-decoration:none}
+.main{background:var(--ink);color:#fff}.sub{background:none;box-shadow:inset 0 0 0 2px #fff;color:#fff}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* 名刺。data-l が格：0箔押し 1四色刷り 2一色刷り 3かすれたコピー 4裏紙 5白紙 */
-.slot{width:var(--cw,290px);max-width:100%;overflow:hidden;padding-bottom:8px}
+.slot{width:var(--cw,290px);max-width:100%;overflow:hidden;padding-bottom:6px}
 .card{position:relative;width:100%;aspect-ratio:91/55;container-type:inline-size;background:#fff;color:#15171c;overflow:hidden;font-family:'Shippori Mincho','Hiragino Mincho ProN',serif}
 .card b,.card input{position:absolute;left:9%;bottom:17%;width:82%;margin:0;padding:0;border:0;background:none;font:700 15cqw/1.15 'Shippori Mincho','Hiragino Mincho ProN',serif;color:inherit;letter-spacing:.06em;white-space:nowrap;overflow:hidden}
 .card span{position:absolute;left:9.5%;bottom:47%;font-size:6.2cqw;line-height:1.2}
@@ -50,83 +51,95 @@ a.main{display:flex;align-items:center;justify-content:center;text-decoration:no
 @keyframes feed{from{transform:translateY(-102%)}to{transform:none}}
 
 .card[data-l="1"] i::before,.card[data-l="1"] i::after{width:19cqw;top:4cqw}.card[data-l="1"] i::after{top:12cqw;right:13cqw}
-.card input{border-bottom:2px dashed #b8902f}.card input::placeholder{color:#8f6a14;opacity:.55;font-size:.62em;letter-spacing:0}
-#start{display:grid;gap:26px;padding-top:22px}#hero{--cw:min(100%,360px)}
-#start label{font-size:15px}
-.bar{display:flex;align-items:center;gap:14px;min-height:60px}#mini{--cw:92px;width:92px;flex:none}
-.bar p{font-size:15px}
-#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
-.masu{border:0;padding:0;background:#fff;color:var(--ink);aspect-ratio:1;outline:0 solid var(--ink);position:relative}
-.masu[aria-pressed=true]{outline-width:6px}
-.masu svg{width:100%;height:100%;display:block}
+.card input{border-bottom:2px dashed #b8902f;border-radius:0}.card input::placeholder{color:#8f6a14;opacity:.75;font-size:.62em;letter-spacing:0}
+
+#start .in{display:grid;gap:16px;padding-top:clamp(20px,6vh,64px)}
+h1{font-size:clamp(44px,14.6vw,80px);line-height:1.1}
+#hero{--cw:clamp(250px,calc((100vh - 330px)*1.6),100%)}@supports (height:1svh){#hero{--cw:clamp(250px,calc((100svh - 330px)*1.6),100%)}}
+
+#play{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.page{background:#fff;color:var(--ink);padding:14px 0 12px}
+#marks{display:flex;gap:6px}#marks li{width:26px;height:26px;border:1.5px solid var(--line);display:grid;place-items:center;}
+#marks .here{border-color:var(--ink)}.sign{width:20px;height:20px;display:block;fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round}
+#ask{font-size:23px;line-height:1.4;margin:8px 0}.red{color:var(--red)}
+#two{position:relative}#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.masu{border:0;padding:0;background:none;display:grid;gap:8px}
+.masu svg{width:100%;aspect-ratio:1;display:block;border:2px solid var(--line)}
+.masu span{min-height:48px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--ink);font-size:18px}
+.masu:active span{background:var(--ink);color:#fff}@media (hover:hover){.masu:hover span{background:var(--ink);color:#fff}}
+#two.done .masu{cursor:default}#two.done span{visibility:hidden}#two.done .mine svg{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 .masu path{fill:none;stroke:var(--ink);stroke-width:5.4;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
-.masu .now{stroke:var(--shu)}.masu .far{stroke:#b9b2ab}
-.masu .grid{stroke:#f0b9ab;stroke-width:.7;stroke-dasharray:2.4 2.4;visibility:visible;stroke-linecap:butt}
-.masu .maru{stroke:var(--shu);stroke-width:3.4;stroke-dasharray:1;stroke-dashoffset:1}
+.masu .now{stroke:var(--red)}.masu .far{stroke:#b9b2ab}
+.masu .grid{stroke:var(--line);stroke-width:.8;stroke-dasharray:2.4 2.4;visibility:visible;stroke-linecap:butt}
+.masu .maru{stroke:var(--red);stroke-width:3.4;stroke-dasharray:1;stroke-dashoffset:1}
 .masu .maru.on{visibility:visible;animation:maru .7s ease-out forwards}
 @media (prefers-reduced-motion:reduce){.masu .maru.on{stroke-dashoffset:0}}
 @keyframes maru{to{stroke-dashoffset:0}}
-.masu text{font:600 11px 'Klee One',sans-serif;fill:var(--shu);text-anchor:middle;stroke:#fff;stroke-width:3.4;paint-order:stroke}
-#result{display:grid;gap:16px;padding-top:4px}#slot{--cw:250px}
-#paper,#lastp{margin-top:-10px}
-.src{font-size:14px}.src a{display:inline-block;padding:6px 14px 6px 0}
-#end{display:grid;gap:18px;padding-top:18px}#last{--cw:min(100%,360px)}
-#list{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:16px}#list li{display:grid;grid-template-columns:4em minmax(0,1fr)}
-#pic{margin:0;font-size:15px}#pic img{width:100%;display:block}#about{margin-top:18px}details{font-size:15px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline}details p+p{margin-top:8px}
+.masu text{font:600 12px 'Klee One',sans-serif;fill:var(--red);text-anchor:middle;stroke:#fff;stroke-width:3.4;paint-order:stroke}
+#why{position:absolute;left:0;right:0;bottom:0;height:50px;font-size:16px;line-height:25px}
+.desk{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;width:100%}
+.bet{margin:auto 0;display:flex;gap:14px;align-items:center}#paper{flex:1;font-size:16px;line-height:1.5}
+#stake{position:relative;flex:none;--cw:clamp(186px,calc((100vh - 430px)*1.6),min(58vw,300px))}
+@supports (height:1svh){#stake{--cw:clamp(186px,calc((100svh - 430px)*1.6),min(58vw,300px))}}
+.new{position:absolute;inset:0 0 auto}
+
+.top{background:var(--red);color:#fff;padding-bottom:22px}.top .in{display:grid;gap:12px}
+#img{display:block;width:calc(100% + 32px);margin:0 -16px;aspect-ratio:1200/630;object-fit:cover;color:transparent}
+#hint{font-size:15px;min-height:1.65em;margin-top:-4px}
+#list{display:grid;padding-top:10px}
+#list li{display:grid;grid-template-columns:28px 44px minmax(0,1fr);gap:6px;align-items:center;padding:12px 0;border-bottom:1.5px solid var(--line)}
+#list b{font-size:34px;line-height:1}#list p{font-size:16px;line-height:1.55}
+#about{font-size:15px;padding-top:6px;padding-bottom:28px}summary{min-height:44px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:underline}details p+p{margin-top:8px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="copy" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 5.1" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
 <main>
-<section id="start"><h1>学校の書き順は<br>どっち？</h1><div><div class="slot" id="hero"></div><label for="name">名刺に入れる名前。空欄でも遊べる</label></div>
-<p>同じ漢字が2つの書き順で書かれていく。学校で教えるほうに、この名刺を賭ける。外すたびに名刺が粗末になり、5回外すと白紙になる。</p>
-<button class="main" id="begin">名刺を賭けて始める</button></section>
-<section id="play" hidden><div class="bar"><div id="mini"></div><div><p id="no"></p><h2>学校の書き順はどっち？</h2></div></div>
-<div id="pair"></div>
-<button class="main" id="go" disabled>どちらかのますを選ぶ</button>
-<div id="result" hidden><h2 id="verdict"></h2><div class="slot" id="slot"></div><p id="paper"></p><p id="why"></p>
-<p class="src" id="src"></p><button class="main" id="next"></button></div></section>
-<section id="end" hidden><h1 id="score"></h1><div class="slot" id="last"></div><p id="lastp"></p><ul id="list"></ul>
-<a class="main" id="post" target="_blank" rel="noopener" href="https://x.com/intent/tweet">Xに結果を投稿する</a>
-<button class="sub" id="save">名刺の画像を保存する</button>
-<figure id="pic" hidden><img id="img" alt="結果の名刺"><figcaption>長押しでも保存できる</figcaption></figure>
-<button class="sub" id="again">新しい名刺でもう一度</button></section>
+<section id="start"><div class="in"><h1>書き順格付け</h1>
+<p>学校で教える書き順は、どっち？<br>外すたびに、この名刺が粗末になる。</p>
+<div class="slot" id="hero"></div>
+<button class="main" id="begin">始める</button></div></section>
+<section id="play" hidden><div class="page"><div class="in"><p class="vh" id="no"></p><ol id="marks" aria-hidden="true"></ol>
+<h2 id="ask" aria-live="polite"></h2><div id="two"><div id="pair"></div><p id="why"></p></div></div></div>
+<div class="in desk"><div class="bet"><div class="slot" id="stake"></div><p id="paper"></p></div><button class="main" id="next"></button></div></section>
+<section id="end" hidden><div class="top"><div class="in"><h1 class="vh" id="score"></h1><img id="img" alt="">
+<a class="main" id="post" target="_blank" rel="noopener" href="https://x.com/intent/tweet">画像つきでXに投稿する</a><p id="hint"></p>
+<button class="sub" id="again">もう一度遊ぶ</button></div></div><ul class="in" id="list"></ul></section>
 <details id="about"><summary>正解の決め方と出典</summary><p>正解は、文部省<a href="https://ndlsearch.ndl.go.jp/books/R100000002-I000000984674" target="_blank" rel="noopener">『筆順指導の手びき』</a>（1958年）が示す書き順。教科書の書き順のもとになっている。手びき自身は、ほかの書き順を誤りとはしていない（26ページ）。</p><p>「必」「上」「馬」のように、手びきが2つ以上の書き順を挙げている字は出題しない。</p><p>字の線は <a href="https://github.com/KanjiVG/kanjivg" target="_blank" rel="noopener">KanjiVG</a>（Ulrich Apel、<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>）を並べ替えて使った。並べ替えたデータも同じ条件で使える。</p></details>
 </main>
 <script>
 {
 const ROLE=['書き順名人','書き順係','書き順見習い','うろ覚え','書けない人',''];
-const PAPER=['箔押しの名刺','4色刷りの名刺','1色刷りの名刺','かすれたコピー','裏紙に手書き','刷る価値なし'];
+const PAPER=['箔押し','4色刷り','1色刷り','かすれたコピー','裏紙に手書き','白紙'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const card=(l,edit)=>`<div class="card" data-l="${l}"><div class="ink"><i></i><span>${ROLE[l]}</span>${edit?`<input id="name" aria-label="名刺に入れる名前" maxlength="12" style="${fit(S.name)}" autocomplete="off" placeholder="名前を書く" value="${esc(S.name)}">`:`<b style="${fit(S.name)}">${esc(S.name)}</b>`}</div></div>`;
+const card=(l,edit)=>`<div class="card" data-l="${l}"><div class="ink"><i></i><span>${ROLE[l]}</span>${edit?`<input id="name" aria-label="名刺に入れる名前" maxlength="12" style="${fit(S.name)}" autocomplete="off" enterkeyhint="done" placeholder="名前を書く" value="${esc(S.name)}">`:`<b style="${fit(S.name)}">${esc(S.name)}</b>`}</div></div>`;
 // 名前の長さに合わせて字の大きさを決める。半角は0.6文字と数える
 const fit=s=>{const w=[...s].reduce((a,c)=>a+(c.codePointAt(0)>0x2e7f?1:.6),0);return w>5?`font-size:${(77/(w*1.07)).toFixed(1)}cqw`:''};
 const $=i=>document.getElementById(i);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const S={name:'',scr:'start',i:0,lvl:0,log:[],qs:[]};
 try{S.name=localStorage.getItem('kakijun-name')||''}catch(e){}
-function show(id){S.scr=id;for(const x of ['start','play','end'])$(x).hidden=x!==id;$('about').hidden=id==='play';scrollTo(0,0)}
+function show(id){S.scr=document.body.dataset.scr=id;for(const x of ['start','play','end'])$(x).hidden=x!==id;$('about').hidden=id==='play';$('about').open=false;
+  document.querySelector('meta[name=theme-color]').content=id==='play'?'#ffffff':'#cf3319';scrollTo(0,0)}
 function start(){S.name=$('name').value.trim();try{localStorage.setItem('kakijun-name',S.name)}catch(e){}
-  S.i=0;S.lvl=0;S.log=[];S.qs=draw();show('play');ask()}
-function top5(){$('mini').innerHTML=card(S.lvl);$('no').textContent=`${S.i+1}問目（全${S.qs.length}問）`}
-function judge(ok){S.log.push(ok);if(!ok)S.lvl=Math.min(5,S.lvl+1);
-  $('verdict').textContent=ok?'正解。名刺はそのまま':'はずれ。名刺が刷り直された';
-  $('slot').className='slot'+(ok||calm?'':' feed');$('slot').innerHTML=card(S.lvl);$('paper').textContent=PAPER[S.lvl];
-  $('mini').innerHTML=card(S.lvl);$('result').hidden=false;$('go').hidden=true;
-  $('next').textContent=S.i+1<S.qs.length?'次の問題へ':'最後の名刺を見る';
-  setTimeout(()=>$('result').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}),calm?0:500)}
-function next(){S.i++;if(S.i<S.qs.length){scrollTo(0,0);ask()}else end()}
-function end(){show('end');const n=S.log.filter(Boolean).length;$('score').textContent=`5問中${n}問正解`;
-  $('last').innerHTML=card(S.lvl);$('lastp').textContent=PAPER[S.lvl];$('post').href=postUrl(n);prepare();$('list').innerHTML=S.qs.map((q,i)=>`<li><b>${S.log[i]?'正解':'はずれ'}</b>${row(q)}</li>`).join('')}
-function home(){show('start');$('hero').innerHTML=card(0,true);const n=$('name');n.oninput=()=>{n.style.cssText=fit(n.value)}}
-// X投稿。文面はこの1か所。GitHub Pagesでは、成績ごとのページ r/正解数/ を載せるので、Xに名刺の画像が出る
-const RANK=['書き順名人','書き順係','書き順見習い','うろ覚え','書けない人','刷る価値なし'];
-const WEB=location.hostname.endsWith('github.io');
-const postUrl=n=>'https://x.com/intent/tweet?'+new URLSearchParams({text:`学校の書き順当て「書き順格付け」で5問中${n}問正解で「${RANK[5-n]}」でした！\n#書き順格付け\n`,url:WEB?`https://arce-nyan.github.io/kakijun-kakuzuke/r/${n}/`:'https://claude.ai/artifact/SbkpKut3rJBC2Wrf2JwfSg'});
+  S.i=0;S.lvl=0;S.log=[];S.qs=draw();show('play');$('stake').innerHTML=card(0);ask()}
+const sign=ok=>`<svg class="sign" viewBox="0 0 20 20" aria-label="${ok?'正解':'はずれ'}"><path d="${ok?'M11 2.4C5 1.6 2 6 2.3 10.4 2.6 15 6 17.8 10.3 17.6 15 17.4 17.8 14 17.6 9.6 17.4 5 14 2.2 9.6 2.4':'M3.5 4 16.6 16.4M16.2 3.4 3.8 16.8'}"/></svg>`;
+function marks(){$('marks').innerHTML=S.qs.map((q,i)=>`<li class="${i===S.i&&S.log.length===i?'here':''}">${i<S.log.length?sign(S.log[i]):''}</li>`).join('');$('no').textContent=`${S.i+1}問目、全${S.qs.length}問`}
+function judge(ok){const old=S.lvl;S.log.push(ok);if(!ok)S.lvl=Math.min(5,S.lvl+1);marks();
+  $('ask').textContent=ok?'正解':'はずれ';$('ask').className='red';
+  $('stake').innerHTML=ok?card(S.lvl):card(old)+`<div class="new${calm?'':' feed'}">${card(S.lvl)}</div>`;
+  $('paper').innerHTML=ok?'名刺は<wbr>そのまま':`名刺は<wbr>${PAPER[S.lvl]}<wbr>になった`;
+  $('next').textContent=S.i+1<S.qs.length?'次の問題へ':'結果を見る';$('next').style.visibility='visible'}
+function next(){S.i++;if(S.i<S.qs.length)ask();else end()}
+function end(){show('end');const n=S.log.filter(Boolean).length;$('score').textContent=$('img').alt=`5問中${n}問正解。名刺は${RANK[5-n]}`;
+  $('list').innerHTML=S.qs.map((q,i)=>`<li>${sign(S.log[i])}<b>${q.c}</b><p>${of(q).y}</p></li>`).join('');prepare(n)}
+function home(){show('start');$('hero').innerHTML=card(0,true);const n=$('name');n.oninput=()=>{n.style.cssText=fit(n.value)};n.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)n.blur()}}
+
 // 名刺の画像（1200×630）。名前が空なら、名前の所に肩書を刷る
+const RANK=['書き順名人','書き順係','書き順見習い','うろ覚え','書けない人','刷る価値なし'];
 async function picture(l,name){
   const c=document.createElement('canvas');c.width=1200;c.height=630;const g=c.getContext('2d');
-  const W=760,H=W*55/91,u=W/100,X=64,Y=(630-H)/2,big=name||RANK[l],small=name?ROLE[l]:'書き順格付け',hand=l===4;
+  const W=760,H=W*55/91,u=W/100,X=56,Y=(630-H)/2,big=name||RANK[l],small=name?ROLE[l]:'',hand=l===4;
   const fam=hand?"'Yomogi'":"'Shippori Mincho'",wt=hand?400:700,w=[...big].reduce((a,ch)=>a+(ch.codePointAt(0)>0x2e7f?1:.6),0),px=u*Math.min(15,77/w);
-  try{await Promise.all([document.fonts.load(`${wt} 60px ${fam}`,big+small),document.fonts.load("600 60px 'Klee One'",'5問中0123正解')])}catch(e){}
+  try{await Promise.all([document.fonts.load(`${wt} 60px ${fam}`,big+small),document.fonts.load("600 60px 'Klee One'",'書き順格付け5問中012345正解')])}catch(e){}
   g.fillStyle='#cf3319';g.fillRect(0,0,1200,630);
   if(l===0){g.fillStyle='#a87c1c';g.fillRect(X,Y+6,W,H)}
   g.fillStyle=['#fdfbf5','#fff','#fff','#ecebe6','#d8d0bd','#fff'][l];g.fillRect(X,Y,W,H);
@@ -138,18 +151,34 @@ async function picture(l,name){
   if(l===2||l===3){q.save();disc(7,6,22);q.clip();q.fillStyle='#15171c';for(let a=W-30*u;a<W;a+=2.4*u)for(let b=5*u;b<30*u;b+=2.4*u){q.beginPath();q.arc(a,b,.68*u,0,7);q.fill()}q.restore()}
   if(l===3){q.globalAlpha=.55;q.fillRect(W*.61,-20,1.1*u,H+40);q.globalAlpha=1}
   if(l===4){q.save();q.translate(W,0);q.scale(-1,1);q.globalAlpha=.2;q.font=`${5.6*u}px sans-serif`;q.fillText('御見積書　数量 1,000　単価 4.2',8*u,14*u);q.fillText('合計 4,200',8*u,26*u);q.restore();q.translate(9*u,H*.8);q.rotate(-4*Math.PI/180);q.translate(-9*u,-H*.8)}
-  if(l<5){const gold=q.createLinearGradient(9*u,0,80*u,20*u);[[0,'#8f6a14'],[.4,'#8f6a14'],[.55,'#d9b95a'],[.7,'#8f6a14'],[1,'#8f6a14']].forEach(s=>gold.addColorStop(...s));
-    q.fillStyle=l===0?'#8f6a14':hand?'#26324a':'#15171c';q.font=`${wt} ${6.2*u}px ${fam}`;q.fillText(small,9.5*u,H*.53);if(l===0)q.fillStyle=gold;q.font=`${wt} ${px}px ${fam}`;q.fillText(big,9*u,H*.8)}
+  if(l<5||!name){const gold=q.createLinearGradient(9*u,0,80*u,20*u);[[0,'#8f6a14'],[.4,'#8f6a14'],[.55,'#d9b95a'],[.7,'#8f6a14'],[1,'#8f6a14']].forEach(s=>gold.addColorStop(...s));
+    if(l<5){q.fillStyle=l===0?'#8f6a14':hand?'#26324a':'#15171c';q.font=`${wt} ${6.2*u}px ${fam}`;q.fillText(small,9.5*u,H*.53);if(l===0)q.fillStyle=gold;q.font=`${wt} ${px}px ${fam}`;q.fillText(big,9*u,H*.8)}}
   if(l===3){q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='destination-out';let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<9000;i++){q.beginPath();q.arc(r()*W,r()*H,.5+r()*1.9,0,7);q.fill()}}
-  g.drawImage(k,X,Y);g.fillStyle='#fff';g.textAlign='center';const cx=X+W+(1200-X-W)/2;
-  g.font="600 62px 'Klee One'";g.fillText('5問中',cx,215);g.fillText('正解',cx,470);g.font="600 150px 'Klee One'";g.fillText(`${5-l}問`,cx,370);
+  g.drawImage(k,X,Y);g.fillStyle='#fff';g.textAlign='center';const cx=X+W+(1200-X-W)/2,t=(s,z,y)=>{g.font=`600 ${z}px 'Klee One'`;g.fillText(s,cx,y)};
+  t('書き順格付け',48,138);t('5問中',56,272);t(`${5-l}問`,140,412);t('正解',56,500);
   return c}
-// 終わりの画面で先に作っておく（押した瞬間に渡さないと、共有の画面が開かない端末があるため）
-let shot=null;
-function prepare(){shot=null;$('pic').hidden=true;const l=S.lvl,nm=S.name;picture(l,nm).then(c=>c.toBlob(b=>{shot=new File([b],'kakijun-meishi.png',{type:'image/png'});$('img').src=URL.createObjectURL(b)},'image/png'))}
-async function give(){if(!shot)return;$('pic').hidden=false;
-  if(navigator.canShare&&navigator.canShare({files:[shot]})){try{await navigator.share({files:[shot]})}catch(e){}return}
-  if(WEB){const a=document.createElement('a');a.href=$('img').src;a.download=shot.name;a.click()}}
+
+// Xへの投稿。文面はこの1か所。URLは正解数ごとのページで、画像を付けずに投稿しても名刺の絵が出る
+const WEB=location.hostname.endsWith('github.io');
+const words=n=>`学校の書き順当て「書き順格付け」で5問中${n}問正解で「${RANK[5-n]}」でした！\n#書き順格付け\n`;
+const link=n=>WEB?`https://arce-nyan.github.io/kakijun-kakuzuke/r/${n}/`:'https://claude.ai/artifact/SbkpKut3rJBC2Wrf2JwfSg';
+const IOS=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const TOUCH=matchMedia('(pointer:coarse)').matches;
+// 画像の渡し方。sheet：端末の共有画面へ　paste：画像をコピーして投稿画面で貼り付け　save：自分で保存して付ける
+const HINT={ios:'投稿文はコピーされる。Xの画面で貼り付ける。',sheet:'',paste:'名刺の画像はコピーされる。投稿画面で貼り付ける。',save:`名刺の画像は、${TOUCH?'長押し':'右クリック'}で保存して付ける。`};
+let shot=null,how='save',full='';
+function way(w){how=w;$('hint').textContent=HINT[w]}
+// 押す前に画像を作っておく。押してから作ると、共有画面が開かない端末がある
+function prepare(n){shot=null;full=words(n)+link(n);$('img').removeAttribute('src');$('hint').textContent='';$('post').href='https://x.com/intent/tweet?'+new URLSearchParams({text:words(n),url:link(n)});
+  picture(S.lvl,S.name).then(c=>c.toBlob(b=>{shot=new File([b],'kakijun-meishi.png',{type:'image/png'});$('img').src=URL.createObjectURL(b);
+    let can=false;try{can=TOUCH&&!!navigator.canShare&&navigator.canShare({files:[shot]})}catch(e){}
+    way(can?IOS?'ios':'sheet':WEB&&!TOUCH&&window.ClipboardItem&&navigator.clipboard?.write?'paste':'save')},'image/png'))}
+async function post(e){if(!shot||how==='save')return;e.preventDefault();
+  if(how==='paste'){try{await navigator.clipboard.write([new ClipboardItem({'image/png':shot})])}catch(x){way('save')}
+    const w=open($('post').href,'_blank');if(w)w.opener=null;else location.href=$('post').href;return}
+  // iPhoneは、画像と文を同時に渡すと失敗する報告があるので、画像だけを渡し、文はコピーしておく
+  if(how==='ios')navigator.clipboard?.writeText(full).catch(()=>{});
+  try{await navigator.share(how==='ios'?{files:[shot]}:{files:[shot],text:full})}catch(x){if(x.name!=='AbortError')way('save')}}
 
 const G={
 "右": [
@@ -229,46 +258,49 @@ const G={
 "M76,70.88c3.29,1.52,8.49,6.23,9.31,8.59"
 ]
 };
-const J=['間違えやすい書き順のまとめ','https://jpnculture.net/kanji-kakijun/'];
 // bad：よくある間違いの順（数字は学校の書き順での画の番号）　p：手びきのページ　lv：出る順番
+// y（解説）には、その字のことだけを書く。ほかの問題の字や、答えがわかる決まりは書かない
 const Q=[
- {c:'右',lv:1,p:21,bad:[2,1,3,4,5],a:'左払いが先',y:'右は横画が長く、左払いが短い。この形は左払いから書く。有・布・希も同じ。'},
- {c:'左',lv:1,p:21,bad:[2,1,3,4,5],a:'横画が先',y:'左は横画が短く、左払いが長い。この形は横画から書く。友・在・存も同じ。'},
- {c:'九',lv:1,p:25,bad:[2,1],a:'左払いが先',y:'九と及は左払いから書く。力・刀・万・方は左払いがあとで、逆になる。'},
- {c:'田',lv:1,p:15,bad:[1,2,4,3,5],a:'中は縦が先',y:'縦と横が交わる字は、ほとんど横が先。田と王の仲間に限って、縦が先になる。'},
- {c:'万',lv:2,p:25,bad:[1,3,2],a:'左払いは最後',y:'万は左払いがあと。力・刀・方も同じ。九と及は左払いが先で、逆になる。',s:['間違えやすい書き順15字','https://shindan.kosazukari.com/column/kakijun-machigaeyasui-kanji-ranking']},
- {c:'区',lv:2,p:19,bad:[1,4,2,3],a:'囲みは最後に閉じる',y:'国のような囲みは外側が先。区と医は、上の横画、中、囲みの順に書く。'},
- {c:'希',lv:2,p:21,bad:[1,2,4,3,5,6,7],a:'3画目は左払い',y:'3画目は左払い。右・有・布と同じ決まりで、横画が長く、左払いが短い。'},
- {c:'書',lv:2,p:20,bad:[1,2,3,6,4,5,7,8,9,10],a:'縦画は6画目',y:'上の部分は、横画を全部書いてから、縦画を最後に通す。'},
- {c:'再',lv:3,p:16,bad:[1,2,3,5,4,6],a:'4画目は縦',y:'4画目は縦。田の仲間なので、中は縦が先。角や由も同じ。'},
- {c:'飛',lv:3,p:95,bad:[4,1,2,3,5,6,7,8,9],a:'縦画は4画目',y:'縦画は4画目。右上の3画を書いてから下ろす。真ん中の縦から書き始める間違いが多い。'}];
+ {c:'右',lv:1,p:21,bad:[2,1,3,4,5],y:'横画より左払いが短いので、左払いを先に書く。'},
+ {c:'左',lv:1,p:21,bad:[2,1,3,4,5],y:'左払いより横画が短いので、横画を先に書く。'},
+ {c:'九',lv:1,p:25,bad:[2,1],y:'左払いが先。及も同じ。'},
+ {c:'田',lv:1,p:15,bad:[1,2,4,3,5],y:'中の十は、縦が先で横があと。'},
+ {c:'万',lv:2,p:25,bad:[1,3,2],y:'左払いは最後。力や刀も同じ。'},
+ {c:'区',lv:2,p:19,bad:[1,4,2,3],y:'上の横画、中のメ、囲みの順。囲みは最後に閉じる。'},
+ {c:'希',lv:2,p:21,bad:[1,2,4,3,5,6,7],y:'上のメの次は左払い。そのあとに横画を書く。'},
+ {c:'書',lv:2,p:20,bad:[1,2,3,6,4,5,7,8,9,10],y:'横画を全部書いてから、縦画を通す。縦画は6画目。'},
+ {c:'再',lv:3,p:16,bad:[1,2,3,5,4,6],y:'中は、縦が先で横があと。縦画は4画目。'},
+ {c:'飛',lv:3,p:95,bad:[4,1,2,3,5,6,7,8,9],y:'右上の3画を書いてから、縦画を下ろす。縦画は4画目。'}];
+// 決まりが同じか逆の字は、1つの解説でもう片方の答えがわかるので、同じ回に出さない
+const KIN=['右左希','九万','田再'];
+const apart=r=>KIN.every(k=>r.filter(c=>k.includes(c)).length<2);
+const two=a=>a.flatMap((x,i)=>a.slice(i+1).map(y=>[x,y]));const at=l=>Q.filter(q=>q.lv===l).map(q=>q.c);
+const ROUNDS=two(at(1)).flatMap(a=>two(at(2)).flatMap(b=>at(3).map(z=>[...a,...b,z]))).filter(apart);
 const mixup=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-// 易しい字から2問、中くらい2問、最後に1問。初回の最後は「飛」
-let played=0;
-const draw=()=>{const t=l=>mixup(Q.filter(q=>q.lv===l));const z=played++?t(3)[0]:Q.find(q=>q.c==='飛');return[...t(1).slice(0,2),...t(2).slice(0,2),z].map(q=>({c:q.c,flip:Math.random()<.5}))};
-const of=q=>Q.find(x=>x.c===q.c);const row=q=>`${q.c}：${of(q).a}`;
-let pick=-1,raf=0,side=[];
-function ask(){cancelAnimationFrame(raf);top5();pick=-1;const q=S.qs[S.i],d=of(q),n=G[q.c].length,good=Array.from({length:n},(_,i)=>i+1);$('result').hidden=true;
+// 易しい字2問、中くらい2問、最後に1問。初回の最後は「飛」。次の回からは、まだ出ていない字が多い組を選ぶ
+const seen=new Set();
+const draw=()=>{const old=r=>r.filter(c=>seen.has(c)).length,r=mixup(ROUNDS.filter(r=>seen.size||r[4]==='飛')).sort((a,b)=>old(a)-old(b))[0];
+ r.forEach(c=>seen.add(c));return[...mixup(r.slice(0,2)),...mixup(r.slice(2,4)),r[4]].map(c=>({c,flip:Math.random()<.5}))};
+const of=q=>Q.find(x=>x.c===q.c);
+let raf=0,side=[],open_=false;
+function ask(){cancelAnimationFrame(raf);scrollTo(0,0);marks();open_=true;const q=S.qs[S.i],d=of(q),n=G[q.c].length,good=Array.from({length:n},(_,i)=>i+1);
+ $('ask').textContent='学校で教えるのはどっち？';$('ask').className='';$('why').textContent=$('paper').textContent='';$('next').style.visibility='hidden';$('two').className='';$('stake').innerHTML=card(S.lvl);
  side=q.flip?[d.bad,good]:[good,d.bad];
- $('pair').innerHTML=side.map((o,i)=>`<button class="masu" id="p${i}" aria-pressed="false" aria-label="${i?'右':'左'}のます"><svg viewBox="0 0 109 109"><path class="grid" d="M54.5 0V109M0 54.5H109"/>${o.map(k=>`<path pathLength="1" stroke-dasharray="1" d="${G[q.c][k-1]}"/>`).join('')}<path class="maru" pathLength="1" d="M60 5C24 2 3 26 5 57c2 31 24 49 52 47 30-2 49-24 47-52C102 24 84 7 52 6"/></svg></button>`).join('');
- side.forEach((o,i)=>$('p'+i).onclick=()=>choose(i));
- const g=$('go');g.hidden=false;g.disabled=true;g.textContent='どちらかのますを選ぶ';g.onclick=()=>done(pick);write(n)}
-function choose(i){if(pick===-2)return;pick=i;[0,1].forEach(j=>$('p'+j).setAttribute('aria-pressed',j===i));$('go').disabled=false;$('go').textContent=`${i?'右':'左'}のますに賭ける`}
+ $('pair').innerHTML=side.map((o,i)=>`<button class="masu" id="p${i}" aria-label="${i?'右':'左'}を選ぶ"><svg viewBox="0 0 109 109"><path class="grid" d="M54.5 0V109M0 54.5H109"/>${o.map(k=>`<path pathLength="1" stroke-dasharray="1" d="${G[q.c][k-1]}"/>`).join('')}<path class="maru" pathLength="1" d="M60 5C24 2 3 26 5 57c2 31 24 49 52 47 30-2 49-24 47-52C102 24 84 7 52 6"/></svg><span>こっち</span></button>`).join('');
+ side.forEach((o,i)=>$('p'+i).onclick=()=>done(i));write(n)}
 // 1画0.5秒、画の間0.14秒。両方のますが同じ拍で進む
 function write(n){const PS=[0,1].map(i=>[...$('p'+i).querySelectorAll('path:not(.grid):not(.maru)')]);const on=.5,gap=.14,loop=n*(on+gap)+1.4;let t0=0;
  const tick=now=>{t0=t0||now;const t=((now-t0)/1000)%loop;
   for(const ps of PS)ps.forEach((p,i)=>{const u=(t-i*(on+gap))/on;p.style.visibility=u>0?'visible':'hidden';p.style.strokeDashoffset=u>=1?0:1-Math.max(0,u);p.classList.toggle('now',u>0&&u<1)});
   raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
-function done(mine){cancelAnimationFrame(raf);pick=-2;const q=S.qs[S.i],d=of(q),right=q.flip?1:0;
+function done(mine){if(!open_)return;open_=false;cancelAnimationFrame(raf);const q=S.qs[S.i],d=of(q),right=q.flip?1:0;
  side.forEach((o,i)=>{const sv=$('p'+i).querySelector('svg'),ps=[...sv.querySelectorAll('path:not(.grid):not(.maru)')];
-  ps.forEach((p,j)=>{p.style.visibility='visible';p.style.strokeDashoffset=0;const diff=d.bad[j]!==j+1;p.setAttribute('class',diff?'':'far')});
+  ps.forEach((p,j)=>{p.style.visibility='visible';p.style.strokeDashoffset=0;p.setAttribute('class',d.bad[j]!==j+1?'':'far')});
   ps.forEach((p,j)=>{if(d.bad[j]===j+1)return;const a=p.getPointAtLength(0),b=p.getPointAtLength(p.getTotalLength()*.5),T=document.createElementNS('http://www.w3.org/2000/svg','text');
    const x=a.x*.72+b.x*.28,y=a.y*.72+b.y*.28;T.setAttribute('x',Math.max(7,Math.min(102,x)));T.setAttribute('y',Math.max(10,Math.min(106,y+4)));T.textContent=j+1;sv.append(T)})});
- $('p'+right).querySelector('.maru').classList.add('on');
- $('why').textContent=d.y;const s=d.s||J;
- $('src').innerHTML=`<a href="https://ndlsearch.ndl.go.jp/books/R100000002-I000000984674" target="_blank" rel="noopener">『筆順指導の手びき』${d.p}ページ</a><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`;judge(mine===right)}
-$('begin').onclick=start;$('save').onclick=give;$('next').onclick=next;$('again').onclick=home;
-const boot=d=>{if(d&&d.qs&&d.qs.length){Object.assign(S,d);if(S.scr==='play'){if(S.log.length>S.i)S.i=S.log.length;if(S.i<S.qs.length){show('play');ask();return}end();return}if(S.scr==='end'){end();return}}home()};
+ $('p'+right).querySelector('.maru').classList.add('on');$('p'+mine).classList.add('mine');$('two').className='done';$('why').textContent=d.y;judge(mine===right)}
+$('begin').onclick=start;$('next').onclick=next;$('again').onclick=home;$('post').onclick=post;
+const boot=d=>{if(d&&d.qs&&d.qs.length){Object.assign(S,d);S.qs.forEach(q=>seen.add(q.c));if(S.scr==='play'){if(S.log.length>S.i)S.i=S.log.length;if(S.i<S.qs.length){show('play');ask();return}end();return}if(S.scr==='end'){end();return}}home()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script></body></html>

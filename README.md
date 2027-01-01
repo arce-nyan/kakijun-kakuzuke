@@ -11,3 +11,4 @@
 
 - 正解の基準：文部省『筆順指導の手びき』（1958年）。手びきは、ほかの筆順を誤りとはしていない
 - 字の線：[KanjiVG](https://github.com/KanjiVG/kanjivg)（Ulrich Apel、[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)）を並べ替えて使った。`index.html` の中の線のデータ（定数 `G`）と、それを並べ替えたものは、同じ CC BY-SA 3.0 で使える
+- 間違えやすい字を選ぶときに見たページ：[間違えやすい書き順のまとめ](https://jpnculture.net/kanji-kakijun/)、[間違えやすい書き順15字](https://shindan.kosazukari.com/column/kakijun-machigaeyasui-kanji-ranking)（どちらも答えが載っている）
